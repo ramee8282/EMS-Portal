@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Frame-Options" content="ALLOWALL">
+<meta http-equiv="Content-Security-Policy" content="frame-ancestors *;">
+<title>EMS Program Resource Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#003865;--navy-mid:#00509e;--navy-deep:#001f3f;--gold:#F5C518;--gold-dark:#d4a800;--white:#fff;--off-white:#f4f6f9;--border:#e0e7f0;--text-primary:#1a2f4a;--text-secondary:#5a6f85;--text-muted:#9baab8;--success:#2ecc71}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text-primary);line-height:1.5}
+.topbar{background:var(--navy-deep);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(245,197,24,0.15);position:sticky;top:0;z-index:100}
+.tb-left{display:flex;align-items:center;gap:12px}
+.seal{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:6.5px;font-weight:700;color:var(--gold);text-align:center;line-height:1.2;flex-shrink:0}
+.tb-name{color:#fff;font-size:13px;font-weight:600;letter-spacing:-0.2px}
+.tb-name span{color:var(--gold)}
+.tb-links{display:flex;gap:2px}
+.tb-link{color:rgba(255,255,255,0.5);font-size:11px;padding:5px 10px;border-radius:4px;cursor:pointer;text-decoration:none;transition:all .15s}
+.tb-link:hover{color:#fff;background:rgba(255,255,255,0.07)}
+.hero{background:var(--navy);position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column}
+.hero-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-geo svg{width:100%;height:100%;position:absolute;inset:0}
+.hero-content{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:44px 32px 36px}
+.hero-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hero-kicker::before{content:'';width:20px;height:2px;background:var(--gold);display:block;flex-shrink:0}
+.hero-kicker-text{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.hero-title{font-size:36px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:12px;letter-spacing:-0.5px}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-desc{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;max-width:460px;margin-bottom:24px}
+.hero-search{display:flex;max-width:400px;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.hero-search input{flex:1;padding:12px 16px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-right:none;font-size:13px;color:#fff;outline:none;font-family:inherit}
+.hero-search input:focus{background:rgba(255,255,255,0.15)}
+.hero-search input::placeholder{color:rgba(255,255,255,0.4)}
+.hero-search button{background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;padding:12px 20px;border:none;cursor:pointer;font-family:inherit}
+.hero-search button:hover{background:var(--gold-dark)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0;width:210px}
+.hstat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px;text-align:center}
+.hstat-lbl{font-size:8px;color:rgba(255,255,255,0.42);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;font-weight:600}
+.hstat-val{font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.qa{background:#002d52;padding:14px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-bottom:2px solid rgba(245,197,24,0.12)}
+.qt{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;transition:all .15s}
+.qt:hover{background:rgba(255,255,255,0.12);border-color:rgba(245,197,24,0.35);transform:translateY(-1px)}
+.qt-ico{width:34px;height:34px;border-radius:8px;background:rgba(245,197,24,0.12);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.qt-lbl{font-size:12px;font-weight:600;color:#fff}
+.qt-sub{font-size:10px;color:rgba(255,255,255,0.42);margin-top:1px}
+.sec-hdr{padding:28px 32px 0}
+.sec-hdr h2{font-size:20px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.sec-hdr p{font-size:12px;color:var(--text-muted);margin-top:4px}
+.sec-hdr-row{display:flex;align-items:baseline;justify-content:space-between;padding:28px 32px 0}
+.sec-hdr-row h2{font-size:20px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.sec-hdr-row p{font-size:12px;color:var(--text-muted);margin-top:4px}
+.sec-link{font-size:12px;color:var(--navy-mid);font-weight:600;cursor:pointer;text-decoration:none}
+.ag{padding:14px 32px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ac{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all .2s;display:flex;flex-direction:column}
+.ac:hover{border-color:var(--navy-mid);box-shadow:0 6px 24px rgba(0,56,101,0.1);transform:translateY(-2px)}
+.ac-header{padding:16px 16px 12px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid #f0f4f8}
+.ac-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ac-type{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.ac-title{font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.3}
+.ac-body{padding:12px 16px 16px;flex:1;display:flex;flex-direction:column}
+.ac-desc{font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;flex:1}
+.ac-footer{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ac-status{display:flex;align-items:center;gap:6px}
+.ac-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ac-ver{font-size:11px;font-weight:600;color:var(--text-primary)}
+.ac-date{font-size:9px;color:var(--text-muted)}
+.ac-arch{font-size:10px;color:var(--navy-mid);font-weight:600;cursor:pointer}
+.ac-btn{background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:9px 14px;border-radius:6px;border:none;cursor:pointer;width:100%;text-align:center;font-family:inherit;transition:background .15s;letter-spacing:0.2px}
+.ac-btn:hover{background:#002d52}
+.ac-btn.ghost{background:#f0f4f8;color:var(--text-primary)}
+.ac-btn.ghost:hover{background:#e4eefa}
+.trn-wrap{padding:0 32px 28px}
+.trn{background:linear-gradient(135deg,#1a2f4a 0%,#0d3355 60%,#1a4a6e 100%);border-radius:14px;padding:26px 30px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.trn-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.trn-inner{position:relative;z-index:1}
+.trn-kicker{font-size:9px;font-weight:700;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.trn-kicker::before{content:'';width:12px;height:2px;background:var(--gold);display:block}
+.trn h2{font-size:19px;font-weight:700;color:#fff;margin-bottom:7px;letter-spacing:-0.3px}
+.trn p{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.65;max-width:460px;margin-bottom:16px}
+.trn-mods{display:flex;gap:8px;flex-wrap:wrap}
+.tmod{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:8px 14px}
+.tmod-lbl{font-size:12px;color:rgba(255,255,255,0.82);font-weight:600}
+.tmod-tag{font-size:9px;color:rgba(255,255,255,0.38);display:block;margin-top:2px}
+.trn-badge{position:relative;z-index:1;background:rgba(245,197,24,0.1);border:2px solid rgba(245,197,24,0.28);border-radius:50%;width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.trn-badge-lbl{font-size:9px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;line-height:1.4;text-align:center}
+.nl-wrap{background:#fff;padding:0 32px 28px;border-top:1px solid var(--border)}
+.nl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.nlc{border-radius:10px;overflow:hidden;cursor:pointer;position:relative;transition:transform .2s}
+.nlc:hover{transform:translateY(-3px)}
+.nlcv{padding:16px 14px 14px;display:flex;flex-direction:column;min-height:110px;justify-content:flex-end}
+.nl-issue{font-size:8px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.5px}
+.nl-num{font-size:28px;font-weight:700;color:#fff;line-height:1;margin:3px 0}
+.nl-date{font-size:9px;color:rgba(255,255,255,0.55)}
+.nl-sub{font-size:10px;color:rgba(255,255,255,0.75);margin-top:5px;line-height:1.4;font-weight:500}
+.nl-new{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--navy);font-size:7px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:0.5px}
+.nl-more{text-align:right;margin-top:10px}
+.nl-more a{font-size:12px;color:var(--navy-mid);font-weight:600;cursor:pointer;text-decoration:none}
+.faq-wrap{padding:0 32px 28px;background:var(--off-white)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.faq-card{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--border);transition:all .15s}
+.faq-card:hover{border-color:var(--navy-mid);box-shadow:0 4px 16px rgba(0,56,101,0.07)}
+.faq-tag{font-size:9px;font-weight:700;padding:3px 9px;border-radius:12px;text-transform:uppercase;letter-spacing:0.5px;display:inline-block;margin-bottom:9px}
+.faq-q{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:7px;line-height:1.4}
+.faq-a{font-size:12px;color:var(--text-secondary);line-height:1.65}
+.pi-sec{background:var(--navy);padding:22px 32px;position:relative;overflow:hidden}
+.pi-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pi-inner{position:relative;z-index:1}
+.pi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pi-title{font-size:12px;font-weight:600;color:rgba(255,255,255,0.6)}
+.pi-badge{background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.25);color:var(--gold);font-size:10px;font-weight:600;padding:4px 12px;border-radius:20px}
+.timeline{display:flex;align-items:flex-start;overflow-x:auto;padding-bottom:4px}
+.pi-step{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.pi-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.pi-done{background:var(--navy-mid);color:#fff}
+.pi-curr{background:var(--gold);color:var(--navy);box-shadow:0 0 0 4px rgba(245,197,24,0.2)}
+.pi-fut{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.3);border:1px solid rgba(255,255,255,0.12)}
+.pi-lbl{font-size:8px;color:rgba(255,255,255,0.38);margin-top:5px;white-space:nowrap}
+.pi-lbl.on{color:var(--gold);font-weight:700}
+.pi-line{flex:1;height:2px;background:rgba(255,255,255,0.1);min-width:10px;margin-top:14px}
+.pi-line.done{background:var(--navy-mid)}
+.pi-foot{font-size:10px;color:rgba(255,255,255,0.28);margin-top:12px}
+footer{background:#0d1f33;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.06)}
+.fl{font-size:11px;color:rgba(255,255,255,0.3)}
+.flinks{display:flex;gap:16px}
+.flink{font-size:11px;color:rgba(255,255,255,0.3);cursor:pointer;text-decoration:none}
+.flink:hover{color:rgba(255,255,255,0.6)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-left">
+    <div class="seal">LA<br>CO</div>
+    <div class="tb-name">LA County <span>RR/CC</span> — EMS Program</div>
+  </div>
+  <div class="tb-links">
+    <a class="tb-link" href="#">Change Management</a>
+    <a class="tb-link" href="#">Contact List</a>
+    <a class="tb-link" href="#">Document Library</a>
+  </div>
+</div>
+<div class="hero">
+  <div class="hero-geo">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="diamonds" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M24 0 L48 24 L24 48 L0 24 Z" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#001f3f;stop-opacity:0.8"/>
+          <stop offset="100%" style="stop-color:#003865;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#diamonds)"/>
+      <path d="M850 -30 L980 100 L850 230 L720 100 Z" fill="none" stroke="rgba(245,197,24,0.08)" stroke-width="2"/>
+      <path d="M940 20 L1050 130 L940 240 L830 130 Z" fill="none" stroke="rgba(245,197,24,0.05)" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="200" y2="0" stroke="#F5C518" stroke-width="3" opacity="0.5"/>
+      <circle cx="1050" cy="280" r="180" fill="rgba(0,80,158,0.15)"/>
+      <rect width="400" height="100%" fill="url(#hg)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-kicker"><span class="hero-kicker-text">Los Angeles County Registrar-Recorder / County Clerk</span></div>
+      <h1 class="hero-title">EMS Program<br><em>Resource Hub</em></h1>
+      <p class="hero-desc">Your central library for OCM artifacts, assessments, readiness materials, UAT guides, and program resources. Everything is versioned — find what's current or browse what came before.</p>
+      <div class="hero-search"><input type="text" placeholder="Search guides, surveys, release notes..."><button>Search</button></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-lbl">Current PI</div><div class="hstat-val">PI 12</div></div>
+      <div class="hstat"><div class="hstat-lbl">Current Sprint</div><div class="hstat-val">S0</div></div>
+      <div class="hstat"><div class="hstat-lbl">Total Features</div><div class="hstat-val">31</div></div>
+      <div class="hstat"><div class="hstat-lbl">Members</div><div class="hstat-val">124</div></div>
+    </div>
+  </div>
+</div>
+<div class="qa">
+  <a class="qt" href="#"><div class="qt-ico">📄</div><div><div class="qt-lbl">User Guide</div><div class="qt-sub">PI 12 — Current</div></div></a>
+  <a class="qt" href="#"><div class="qt-ico">📋</div><div><div class="qt-lbl">Release Notes</div><div class="qt-sub">PI 12 — 31 features</div></div></a>
+  <a class="qt" href="#"><div class="qt-ico">💬</div><div><div class="qt-lbl">Teams Channel</div><div class="qt-sub">EMS Program chat</div></div></a>
+  <a class="qt" href="#"><div class="qt-ico">📅</div><div><div class="qt-lbl">PTD Calendar</div><div class="qt-sub">Program dates</div></div></a>
+</div>
+<div class="sec-hdr"><h2>OCM Artifact Library</h2><p>Active assessments and feedback tools — current version open, previous rounds archived below each.</p></div>
+<div class="ag">
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#e4eefa">📊</div><div><div class="ac-type" style="color:#0c447c">Readiness Assessment</div><div class="ac-title">Program Readiness Assessment</div></div></div><div class="ac-body"><div class="ac-desc">Measures awareness, desire, knowledge, and ability across workstreams. Completed each cycle by all program staff.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#2ecc71"></div><div><div class="ac-ver">RA7 — Current Round</div><div class="ac-date">May 2026 · Open now</div></div></div><div class="ac-arch">6 prior rounds ↗</div></div><button class="ac-btn">Take RA7 Survey</button></div></div>
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#fdf3d0">⭐</div><div><div class="ac-type" style="color:#633806">Sentiment Survey</div><div class="ac-title">Product Sentiment Survey</div></div></div><div class="ac-body"><div class="ac-desc">Captures how users feel about EMS quality and usability. Results go directly to the product team each cycle.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#2ecc71"></div><div><div class="ac-ver">TL2 — Current Round</div><div class="ac-date">Jun 2026 · Open now</div></div></div><div class="ac-arch">1 prior round ↗</div></div><button class="ac-btn">Take TL2 Survey</button></div></div>
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#e4f3e8">✅</div><div><div class="ac-type" style="color:#27500a">UAT Feedback</div><div class="ac-title">UAT Experience Survey</div></div></div><div class="ac-body"><div class="ac-desc">Structured feedback from testers on EMS functionality, defect clarity, and the UAT process itself.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#F5C518"></div><div><div class="ac-ver">Phase 2 — Opens Soon</div><div class="ac-date">Phase 1 results available</div></div></div><div class="ac-arch">1 prior round ↗</div></div><button class="ac-btn ghost">View Phase 1 Results</button></div></div>
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#e0f2f1">💬</div><div><div class="ac-type" style="color:#085041">Open Feedback</div><div class="ac-title">General Feedback Form</div></div></div><div class="ac-body"><div class="ac-desc">Always-open channel for questions, concerns, and suggestions. Routed to OCM daily. No question is too small.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#2ecc71"></div><div><div class="ac-ver">Always Open</div><div class="ac-date">Monitored daily</div></div></div><div class="ac-arch">Archive ↗</div></div><button class="ac-btn">Submit Feedback</button></div></div>
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#f0e6fa">📆</div><div><div class="ac-type" style="color:#3c3489">Daily Summary</div><div class="ac-title">Daily Event Summary</div></div></div><div class="ac-body"><div class="ac-desc">A daily digest of EMS workstream activity — testing, decisions, blockers resolved. Published every business day.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#2ecc71"></div><div><div class="ac-ver">Jun 4, 2026 — Today</div><div class="ac-date">Published this morning</div></div></div><div class="ac-arch">Full archive ↗</div></div><button class="ac-btn">View Today's Summary</button></div></div>
+  <div class="ac"><div class="ac-header"><div class="ac-ico" style="background:#fceaea">🎤</div><div><div class="ac-type" style="color:#791f1f">Presentations</div><div class="ac-title">Roadshow Presentations</div></div></div><div class="ac-body"><div class="ac-desc">Decks and supporting materials from each workstream roadshow, archived with Q&amp;A summaries and key decisions.</div><div class="ac-footer"><div class="ac-status"><div class="ac-dot" style="background:#F5C518"></div><div><div class="ac-ver">VR — Aug 3 · Upcoming</div><div class="ac-date">BVM Oct 10 · EA Dec 1</div></div></div><div class="ac-arch">Past decks ↗</div></div><button class="ac-btn ghost">Browse Materials</button></div></div>
+</div>
+<div class="trn-wrap">
+  <div class="trn">
+    <div class="trn-geo"><svg viewBox="0 0 900 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%"><defs><pattern id="tp" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 0 L32 16 L16 32 L0 16 Z" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#tp)"/><circle cx="800" cy="65" r="100" fill="rgba(245,197,24,0.05)"/></svg></div>
+    <div class="trn-inner">
+      <div class="trn-kicker">Coming Soon</div>
+      <h2>EMS Training Library</h2>
+      <p>Role-based training materials, how-to guides, and video walkthroughs for every EMS module — organized by workstream and skill level.</p>
+      <div class="trn-mods">
+        <div class="tmod"><div class="tmod-lbl">Voter Records</div><span class="tmod-tag">In development</span></div>
+        <div class="tmod"><div class="tmod-lbl">Ballot-by-Mail</div><span class="tmod-tag">In development</span></div>
+        <div class="tmod"><div class="tmod-lbl">Election Admin</div><span class="tmod-tag">In development</span></div>
+        <div class="tmod"><div class="tmod-lbl">Technical</div><span class="tmod-tag">Planned</span></div>
+      </div>
+    </div>
+    <div class="trn-badge"><div class="trn-badge-lbl">Coming<br>Soon</div></div>
+  </div>
+</div>
+<div class="nl-wrap">
+  <div class="sec-hdr-row" style="padding-left:0;padding-right:0;padding-top:28px"><div><h2>Newsletter Archive</h2><p>16 issues published since October 2022.</p></div><a class="sec-link" href="#">View all 16 issues →</a></div>
+  <div class="nl-grid">
+    <div class="nlc" style="position:relative"><div class="nlcv" style="background:linear-gradient(135deg,#003865,#00509e)"><div class="nl-issue">Issue</div><div class="nl-num">16</div><div class="nl-date">May 2026</div><div class="nl-sub">PI 11 Closeout Edition</div></div><div class="nl-new">Latest</div></div>
+    <div class="nlc"><div class="nlcv" style="background:linear-gradient(135deg,#004a7c,#1a6090)"><div class="nl-issue">Issue</div><div class="nl-num">15</div><div class="nl-date">Feb 2026</div><div class="nl-sub">PI 10 Summary</div></div></div>
+    <div class="nlc"><div class="nlcv" style="background:linear-gradient(135deg,#1a5276,#004a7c)"><div class="nl-issue">Issue</div><div class="nl-num">14</div><div class="nl-date">Sep 2025</div><div class="nl-sub">PI 9 Highlights</div></div></div>
+    <div class="nlc"><div class="nlcv" style="background:linear-gradient(135deg,#00509e,#1a5276)"><div class="nl-issue">Issue</div><div class="nl-num">13</div><div class="nl-date">Mar 2025</div><div class="nl-sub">PI 8 Review</div></div></div>
+  </div>
+  <div class="nl-more"><a href="#">Issues 1–12 archived here →</a></div>
+</div>
+<div class="faq-wrap">
+  <div class="sec-hdr" style="padding-left:0;padding-right:0;padding-top:28px"><h2>Frequently Asked Questions</h2><p>Common questions from EMS program members — answered directly.</p></div>
+  <div class="faq-grid">
+    <div class="faq-card"><span class="faq-tag" style="background:#e4eefa;color:#0c447c">Awareness</span><div class="faq-q">What is EMS and why are we replacing the current system?</div><div class="faq-a">EMS consolidates Voter Records, Ballot-by-Mail, and Election Administration into one platform, replacing legacy systems that can no longer scale to meet LA County's needs.</div></div>
+    <div class="faq-card"><span class="faq-tag" style="background:#e4f3e8;color:#27500a">Desire</span><div class="faq-q">Will my daily work change significantly after go-live?</div><div class="faq-a">Core processes stay the same — EMS changes the tools, not the mission. Most staff find it faster and more intuitive once trained. Your roadshow covers exactly what changes for your role.</div></div>
+    <div class="faq-card"><span class="faq-tag" style="background:#fdf3d0;color:#633806">Knowledge</span><div class="faq-q">Where do I find training materials and user guides?</div><div class="faq-a">The PI 12 User Guide is in Quick Access above. Workstream training is delivered through Roadshow sessions. The EMS Training Library is being built now.</div></div>
+    <div class="faq-card"><span class="faq-tag" style="background:#fceaea;color:#791f1f">Ability</span><div class="faq-q">What if I encounter issues during UAT?</div><div class="faq-a">Submit issues through ADO Test Cases. General questions go to the Teams channel. OCM reviews all submissions and follows up on every blocker.</div></div>
+  </div>
+</div>
+<div class="pi-sec">
+  <div class="pi-geo"><svg viewBox="0 0 1200 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%"><defs><pattern id="pip" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#pip)"/></svg></div>
+  <div class="pi-inner">
+    <div class="pi-top"><div class="pi-title">Program Increment Journey — Launched October 2022</div><div class="pi-badge">Go-Live TBD</div></div>
+    <div class="timeline">
+      <div class="pi-step"><div class="pi-dot pi-done">1</div><div class="pi-lbl">Oct '22</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">2</div><div class="pi-lbl">Jan '23</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">3</div><div class="pi-lbl">Apr '23</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">4</div><div class="pi-lbl">Jul '23</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">5</div><div class="pi-lbl">Oct '23</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">6</div><div class="pi-lbl">Jan '24</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">7</div><div class="pi-lbl">Apr '24</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">8</div><div class="pi-lbl">Jul '24</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">9</div><div class="pi-lbl">Oct '24</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">10</div><div class="pi-lbl">Jan '25</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-done">11</div><div class="pi-lbl">Apr '25</div></div><div class="pi-line done"></div>
+      <div class="pi-step"><div class="pi-dot pi-curr">12</div><div class="pi-lbl on">Now</div></div><div class="pi-line"></div>
+      <div class="pi-step"><div class="pi-dot pi-fut">GL</div><div class="pi-lbl">Go-Live</div></div>
+    </div>
+    <div class="pi-foot">12 program increments complete · 31 features delivered · 124 program members</div>
+  </div>
+</div>
+<footer>
+  <div class="fl">LA County RR/CC — Election Management System Program · Maintained by OCM Team</div>
+  <div class="flinks"><a class="flink" href="#">lacounty.gov</a><a class="flink" href="#">Contact Us</a><a class="flink" href="#">Accessibility</a></div>
+</footer>
+</body>
+</html>
